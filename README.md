@@ -5,20 +5,20 @@ This mod makes it easy for players to see the network latency of other players o
 
 
 
-**Configurable through [Mod Menu](https://modrinth.com/mod/modmenu)**
+**Configurable through NeoForge's Mods screen**
 
 # Requirements/Installation
-1. **Install the Fabric Loader**:
-   - Download the Fabric Loader from the [Fabric website](https://fabricmc.net/use/).
-   - Run the Fabric Loader installer and follow the on-screen instructions to install it for your Minecraft version.
+1. **Install NeoForge**:
+   - Download NeoForge from the [NeoForged website](https://neoforged.net/).
+   - Install the NeoForge version matching Minecraft 26.1.
 
-2. **Install the Fabric API and Cloth Config API**:
-   - Download the [Fabric API](https://modrinth.com/mod/fabric-api) and [Cloth Config API](https://modrinth.com/mod/cloth-config/versions?l=fabric)
-   - Place the downloaded JAR file into your Minecraft `mods` folder (located in the `.minecraft` directory).
+2. **Install Cloth Config API**:
+   - Download the [NeoForge edition of Cloth Config API](https://modrinth.com/mod/cloth-config/versions?l=neoforge).
+   - Place Cloth Config and Ping Nametags in your Minecraft `mods` folder.
 
 # Configuration
 
-The configuration can be edited in-game if [Mod Menu](https://modrinth.com/mod/modmenu) is installed.
+The configuration can be edited in-game from NeoForge's **Mods** screen.
 
 | Option                 | Type            | Default Value | Description                                                                                                        |
 |----------------------- |-----------------|---------------|--------------------------------------------------------------------------------------------------------------------|

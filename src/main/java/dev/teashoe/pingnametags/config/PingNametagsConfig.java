@@ -29,7 +29,7 @@ public class PingNametagsConfig {
 
     private String toggleKey = DEFAULT_TOGGLE_KEY_NAME;
 
-    static Screen createConfigScreen(Screen parent) {
+    public static Screen createConfigScreen(Screen parent) {
         ConfigBuilder builder = ConfigBuilder.create()
                 .setParentScreen(parent)
                 .setTitle(Component.translatable(String.format("config.%s.title", PingNametagsClientMod.MOD_ID)));

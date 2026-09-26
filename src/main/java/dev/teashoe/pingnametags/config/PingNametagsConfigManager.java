@@ -2,7 +2,7 @@ package dev.teashoe.pingnametags.config;
 
 import com.google.gson.*;
 import dev.teashoe.pingnametags.PingNametagsClientMod;
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.fml.loading.FMLPaths;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -26,7 +26,7 @@ public class PingNametagsConfigManager {
     }
 
     public static PingNametagsConfig init() {
-        configFile = FabricLoader.getInstance().getConfigDir().toAbsolutePath().resolve(PingNametagsClientMod.MOD_ID + ".json");
+        configFile = FMLPaths.CONFIGDIR.get().toAbsolutePath().resolve(PingNametagsClientMod.MOD_ID + ".json");
         if(!Files.exists(configFile)) {
             PingNametagsClientMod.LOGGER.info(String.format("creating %s config file ({})", PingNametagsClientMod.MOD_ID), configFile::getFileName);
             save().join();
