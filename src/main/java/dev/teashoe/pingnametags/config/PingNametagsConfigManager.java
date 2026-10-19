@@ -12,14 +12,35 @@ import java.nio.file.Path;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 public class PingNametagsConfigManager {
-    private static final Executor EXECUTOR = Executors.newSingleThreadExecutor(r -> new Thread(r, "Ping Nametags Config Manager"));
+    private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor(r -> {
+        Thread thread = new Thread(r, "Ping Nametags Config Manager");
+        // An idle config worker must not keep the client JVM alive after exit.
+        thread.setDaemon(true);
+        return thread;
+    });
     private static final Gson GSON = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.LOWER_CASE_WITH_UNDERSCORES).setPrettyPrinting().create();
     private static PingNametagsConfig config;
     private static Path configFile;
+
+    static {
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            EXECUTOR.shutdown();
+            try {
+                // Flush queued saves, but do not hang shutdown if disk I/O stalls.
+                if (!EXECUTOR.awaitTermination(3, TimeUnit.SECONDS)) {
+                    EXECUTOR.shutdownNow();
+                }
+            } catch (InterruptedException e) {
+                EXECUTOR.shutdownNow();
+                Thread.currentThread().interrupt();
+            }
+        }, "Ping Nametags Config Shutdown"));
+    }
 
     public static PingNametagsConfig getConfig() {
         return config != null ? config : init();
